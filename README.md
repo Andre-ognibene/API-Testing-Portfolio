@@ -1,7 +1,5 @@
 # API Testing Portfolio — Python + Pytest + Requests
 
-[![API Tests](https://github.com/Andre-ognibene/API-Testing-Portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Andre-ognibene/API-Testing-Portfolio/actions/workflows/tests.yml)
-
 Portfólio prático de testes automatizados de API REST com **Python**, **Requests** e **Pytest**, usando a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com) como alvo.
 
 ## O que é testado
@@ -26,8 +24,7 @@ Total: 7 testes automatizados cobrindo validação de status code, corpo da resp
 ├── Tests/
 │   ├── test_gets.py   # Testes GET /users
 │   └── test_post.py   # Teste POST /posts
-├── requirements.txt
-└── .github/workflows/tests.yml  # CI no GitHub Actions
+└── requirements.txt
 ```
 
 ## Instalação e execução
@@ -42,10 +39,6 @@ pytest -v
 
 Os testes precisam de acesso à internet, pois chamam a API pública JSONPlaceholder.
 
-## Integração contínua
-
-O workflow em `.github/workflows/tests.yml` roda a suíte a cada push e pull request para `main`.
-
 ## Próximos passos
 
 - Cenários negativos (404, payload inválido, campos faltando)
@@ -53,6 +46,7 @@ O workflow em `.github/workflows/tests.yml` roda a suíte a cada push e pull req
 - Parametrização e fixtures reutilizáveis (mover a chamada GET para uma fixture)
 - Validação de schema da resposta
 - Relatório HTML com pytest-html
+- CI no GitHub Actions
 
 ## Autor
 
