@@ -1,43 +1,59 @@
-# API Testing Portfolio
+# API Testing Portfolio — Python + Pytest + Requests
 
-A practical API testing portfolio developed with Python, Requests, and Pytest.
+[![API Tests](https://github.com/Andre-ognibene/API-Testing-Portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Andre-ognibene/API-Testing-Portfolio/actions/workflows/tests.yml)
 
-This project was created to practice and demonstrate automated testing concepts for REST APIs, including HTTP requests, response validation, data integrity, and automated test scenarios.
+Portfólio prático de testes automatizados de API REST com **Python**, **Requests** e **Pytest**, usando a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com) como alvo.
 
-## 🛠️ Technologies
+## O que é testado
 
-- Python
+| Arquivo | Cenários |
+|---|---|
+| `Tests/test_gets.py` | GET /users retorna 200 e corpo não vazio; campos obrigatórios (id, name, username, email) presentes; tipos de dados corretos; IDs únicos; e-mails únicos; usernames únicos |
+| `Tests/test_post.py` | POST /posts retorna 201; título, corpo e userId enviados são ecoados na resposta |
+
+Total: 7 testes automatizados cobrindo validação de status code, corpo da resposta, campos obrigatórios, tipos de dados e unicidade de identificadores.
+
+## Tecnologias
+
+- Python 3.10+
 - Pytest
 - Requests
-- REST APIs
-- JSON
+- JSON / REST
 
-## 🧪 Tests Covered
+## Estrutura
 
-The project includes automated tests for:
+```
+├── Tests/
+│   ├── test_gets.py   # Testes GET /users
+│   └── test_post.py   # Teste POST /posts
+├── requirements.txt
+└── .github/workflows/tests.yml  # CI no GitHub Actions
+```
 
-- HTTP status code validation
-- Response body validation
-- Required field validation
-- Data type validation
-- Unique ID validation
-- Unique email validation
-- Response data integrity
-- GET requests
-- POST requests
+## Instalação e execução
 
-## 🎯 Purpose
+```bash
+python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+```
 
-The main goal of this project is to develop practical skills in API testing and test automation using Python and Pytest.
+Os testes precisam de acesso à internet, pois chamam a API pública JSONPlaceholder.
 
-It also serves as a portfolio project to demonstrate knowledge of automated API testing, test organization, assertions, HTTP methods, and JSON data manipulation.
+## Integração contínua
 
-## 🚀 Future Improvements
+O workflow em `.github/workflows/tests.yml` roda a suíte a cada push e pull request para `main`.
 
-- Add authentication scenarios
-- Add negative test cases
-- Expand POST, PUT and DELETE test coverage
-- Implement test parametrization
-- Add reusable fixtures
-- Generate test reports
-- Integrate the tests with CI/CD
+## Próximos passos
+
+- Cenários negativos (404, payload inválido, campos faltando)
+- PUT, PATCH e DELETE
+- Parametrização e fixtures reutilizáveis (mover a chamada GET para uma fixture)
+- Validação de schema da resposta
+- Relatório HTML com pytest-html
+
+## Autor
+
+**André Gustavo Ognibene** — Analista de QA Júnior (Runtec Brasil), formado em Análise e Desenvolvimento de Sistemas pela Fatec Jundiaí (2026). Experiência com Playwright, Pytest, Python, TypeScript, SQL e testes de API REST (Postman).
